@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ULTRAGON SHOP TOP UP GAME</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0d1117; color: #fff; margin:0; padding:0; }
+    header { text-align: center; padding: 20px; background: #161b22; }
+    h1 { margin: 0; font-size: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 20px; padding: 20px; }
+    .card { background: #161b22; padding: 20px; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+    .card h2 { margin-top: 0; }
+    .card img { max-width: 100%; border-radius: 8px; }
+    input, select { width: 100%; padding: 8px; margin: 6px 0; border-radius: 6px; border: none; }
+    button { padding: 10px 15px; border: none; border-radius: 6px; cursor: pointer; margin: 4px 2px; }
+    .dana { background: #008CFF; color: #fff; }
+    .qris { background: #e63946; color: #fff; }
+    footer { text-align: center; padding: 20px; font-size: 14px; }
+    footer a { color: #ff4d4d; text-decoration: none; font-weight: bold; }
+    table { width: 90%; margin: 20px auto; border-collapse: collapse; }
+    th, td { border: 1px solid #333; padding: 8px; text-align: center; }
+    th { background: #21262d; }
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); }
+    .modal-content { background: #161b22; margin: 10% auto; padding: 20px; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; color: #fff; }
+    .close { background: #e63946; color:#fff; border:none; padding:10px 20px; border-radius:6px; cursor:pointer; margin-top: 15px; }
+    .konfirmasi { background:#25D366; color:#fff; padding:10px 15px; border:none; border-radius:6px; cursor:pointer; margin-top:15px; display:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ULTRAGON SHOP TOP UP GAME</h1>
+    <p>Top up cepat & aman untuk Roblox, Free Fire, Mobile Legends</p>
+  </header>  <div class="grid">
+    <!-- Roblox -->
+    <div class="card">
+      <h2>Roblox</h2>
+      <p>Top up Robux instan dan aman.</p>
+      <input type="text" id="robloxWa" placeholder="Masukkan No WhatsApp">
+      <select id="robloxNominal">
+        <option value="20 Robux - 5000">20 Robux - Rp5.000</option>
+        <option value="50 Robux - 12000">50 Robux - Rp12.000</option>
+        <option value="100 Robux - 24000">100 Robux - Rp24.000</option>
+      </select>
+      <button class="dana" onclick="bayar('Roblox','Dana')">Bayar via Dana</button>
+      <button class="qris" onclick="bayar('Roblox','QRIS')">Bayar via QRIS</button>
+    </div><!-- Free Fire -->
+<div class="card">
+  <h2>Free Fire</h2>
+  <p>Top up diamond Free Fire.</p>
+  <input type="text" id="ffId" placeholder="Masukkan ID Free Fire">
+  <input type="text" id="ffWa" placeholder="Masukkan No WhatsApp">
+  <select id="ffNominal">
+    <option value="50 Diamond - 8000">50 Diamond - Rp8.000</option>
+    <option value="100 Diamond - 15000">100 Diamond - Rp15.000</option>
+    <option value="200 Diamond - 30000">200 Diamond - Rp30.000</option>
+  </select>
+  <button class="dana" onclick="bayar('Free Fire','Dana')">Bayar via Dana</button>
+  <button class="qris" onclick="bayar('Free Fire','QRIS')">Bayar via QRIS</button>
+</div>
+
+<!-- Mobile Legends -->
+<div class="card">
+  <h2>Mobile Legends</h2>
+  <p>Top up diamond Mobile Legends.</p>
+  <input type="text" id="mlId" placeholder="Masukkan ID ML">
+  <input type="text" id="mlZone" placeholder="Masukkan Zone ID">
+  <input type="text" id="mlWa" placeholder="Masukkan No WhatsApp">
+  <select id="mlNominal">
+    <option value="50 Diamond - 12000">50 Diamond - Rp12.000</option>
+    <option value="100 Diamond - 24000">100 Diamond - Rp24.000</option>
+    <option value="200 Diamond - 48000">200 Diamond - Rp48.000</option>
+  </select>
+  <button class="dana" onclick="bayar('Mobile Legends','Dana')">Bayar via Dana</button>
+  <button class="qris" onclick="bayar('Mobile Legends','QRIS')">Bayar via QRIS</button>
+</div>
+
+  </div>  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <h3>Detail Pesanan</h3>
+      <div id="orderDetails"></div>
+      <div id="danaContainer" style="margin-top:15px; display:none;">
+        <p><strong>Silakan transfer ke Dana: 0838-2397-6079</strong></p>
+      </div>
+      <div id="qrisContainer" style="margin-top:15px; display:none;">
+        <p><strong>Scan QRIS di bawah sesuai nominal</strong></p>
+        <img src="qris-ultragonsop.png" alt="QRIS ULTRAGONSHOP" style="width:250px; display:block; margin:10px auto; border-radius:8px;">
+        <p>Jika QRIS tidak muncul anda bisa <a href="https://wa.me/6285664925502?text=MIN%20QRIS%20NYA%20BERMASALAH,%20TOLONG%20KIRIM%20QRISNYA" target="_blank" style="color:#25D366; font-weight:bold;">hubungi admin</a>.</p>
+      </div>
+      <button id="konfirmasiBtn" class="konfirmasi" onclick="konfirmasiPembayaran()">Konfirmasi Pembayaran</button>
+      <button class="close" onclick="tutupModal()">Tutup</button>
+    </div>
+  </div>  <section>
+    <h2 style="text-align:center;">Riwayat Pembayaran</h2>
+    <table id="riwayatTable">
+      <thead>
+        <tr><th>Game</th><th>ID</th><th>Nominal</th><th>Metode</th><th>Waktu</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div style="text-align:center;">
+      <button onclick="hapusRiwayat()">Hapus Riwayat</button>
+    </div>
+  </section>  <footer>
+    <p>Jika ada masalah/kendala bisa hubungi <a href="https://wa.me/6285664925502" target="_blank">085664925502</a></p>
+  </footer>  <script>
+    let currentOrder = {};
+
+    function bayar(game, metode){
+      let id = ""; let wa = ""; let zona = ""; let nominal = "";
+      if(game==='Roblox'){
+        id = "Roblox User";
+        wa = document.getElementById('robloxWa').value;
+        nominal = document.getElementById('robloxNominal').value;
+      } else if(game==='Free Fire'){
+        id = document.getElementById('ffId').value;
+        wa = document.getElementById('ffWa').value;
+        nominal = document.getElementById('ffNominal').value;
+      } else if(game==='Mobile Legends'){
+        id = document.getElementById('mlId').value+" ("+document.getElementById('mlZone').value+")";
+        wa = document.getElementById('mlWa').value;
+        nominal = document.getElementById('mlNominal').value;
+      }
+
+      let waktu = new Date().toLocaleString();
+      currentOrder = {game:game,id:id,wa:wa,nominal:nominal,metode:metode,waktu:waktu};
+
+      let order = `<p>Game: ${game}</p>
+                   <p>ID: ${id}</p>
+                   <p>No WA: ${wa}</p>
+                   <p>Nominal: ${nominal}</p>
+                   <p>Metode Pembayaran: ${metode}</p>`;
+      document.getElementById('orderDetails').innerHTML = order;
+
+      document.getElementById('danaContainer').style.display = 'none';
+      document.getElementById('qrisContainer').style.display = 'none';
+      document.getElementById('konfirmasiBtn').style.display = 'none';
+
+      if(metode==='Dana'){
+        document.getElementById('danaContainer').style.display = 'block';
+        document.getElementById('konfirmasiBtn').style.display = 'inline-block';
+      } else if(metode==='QRIS'){
+        document.getElementById('qrisContainer').style.display = 'block';
+        document.getElementById('konfirmasiBtn').style.display = 'inline-block';
+      }
+
+      document.getElementById('orderModal').style.display='block';
+    }
+
+    function konfirmasiPembayaran(){
+      let riwayat = JSON.parse(localStorage.getItem('riwayat')) || [];
+      riwayat.push(currentOrder);
+      localStorage.setItem('riwayat', JSON.stringify(riwayat));
+      loadRiwayat();
+
+      alert('✅ Pembelian berhasil, terima kasih sudah order di ULTRAGONSHOP!');
+      window.open(`https://wa.me/6285664925502?text=Order%20${currentOrder.game}%20%0AID:%20${currentOrder.id}%0ANominal:%20${currentOrder.nominal}%0ANoWA:%20${currentOrder.wa}%0AMetode:%20${currentOrder.metode}%0ASetelah%20melakukan%20pembayaran%20harap%20kirim%20bukti%20TF.`,'_blank');
+      tutupModal();
+    }
+
+    function tutupModal(){
+      document.getElementById('orderModal').style.display='none';
+    }
+
+    function loadRiwayat(){
+      let tbody = document.querySelector('#riwayatTable tbody');
+      tbody.innerHTML = '';
+      let riwayat = JSON.parse(localStorage.getItem('riwayat')) || [];
+      riwayat.forEach(r=>{
+        let tr = document.createElement('tr');
+        tr.innerHTML = `<td>${r.game}</td><td>${r.id}</td><td>${r.nominal}</td><td>${r.metode}</td><td>${r.waktu}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function hapusRiwayat(){
+      localStorage.removeItem('riwayat');
+      loadRiwayat();
+    }
+
+    loadRiwayat();
+  </script></body>
+</html>
